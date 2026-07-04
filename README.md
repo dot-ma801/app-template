@@ -4,6 +4,14 @@
 
 > **セットアップ時の注意**: `app-template` を文字列検索して、プロジェクト名に書き換えてください。
 
+## API ドキュメント
+
+**[https://dot-ma801.github.io/app-template/api-doc/](https://dot-ma801.github.io/app-template/api-doc/)**
+
+ブランチごとの Redoc / Swagger UI へのリンクをまとめたページです。`docs/openapi.yml` を変更して push すると自動更新されます。
+
+利用するには、リポジトリの Settings > Pages で GitHub Pages のソースを `gh-pages` ブランチに設定してください。
+
 ## 技術スタック
 
 - **パッケージマネージャ**: pnpm (monorepo)
