@@ -10,6 +10,9 @@
 API の設計情報（OpenAPI 定義）は `docs/openapi.yml` にまとまっています。
 API を実装・変更する前に必ず参照し、変更があれば併せて更新してください。
 
+個別の設計判断は `docs/adr/`（テンプレート: `docs/adr/0000-template.md`）に ADR として記録し、
+プロジェクト全体の設計は `docs/design-template.md` を複製して作成してください。
+
 ---
 
 ## パッケージ構成
