@@ -34,6 +34,22 @@
 - `layout/`: `Header.vue`, `Footer.vue`（アプリ共通の枠組み）
 - `common/`: `AccordionComponent.vue`, `ColorSelector.vue`（※単に色を選択してemitするだけの実装）など
 
+#### 「4点セット」運用ルール
+
+`components/` 配下の各コンポーネントは、原則として同じディレクトリに以下の4ファイルをセットで置きます（実例: `components/common/BaseChip/`）。
+
+```
+components/common/BaseChip/
+├── BaseChip.vue        # 実装
+├── BaseChip.stories.ts # Storybook（Meta/StoryObj, tags: ['autodocs']、複数バリアント）
+├── BaseChip.test.ts    # vitest + @vue/test-utils による単体テスト
+└── README.md           # Props/Events 表、Usage、Design Notes、単体テスト項目チェックリスト
+```
+
+- `.vue` を編集して振る舞いや見た目を変えたときは、`.stories.ts` のバリアントと `README.md` の記述（特に「単体テスト項目」チェックリスト）が古くなっていないか確認してください。
+- `.test.ts` はファイル冒頭に `README.md` の該当項目を更新したか確認するコメントを残す運用とします。
+- `README.md` は「このコンポーネントが何をするものか」を Props/Events 表と Usage コード例で示し、実装判断の根拠（Design Notes）と、担保すべきテスト観点（単体テスト項目）を一覧化します。
+
 ### 2. features/
 
 「ユーザー」「カート」「商品」など、**特定の業務ドメインやビジネスロジックを担当する**コードを配置します。コンポーネントだけでなく、その機能専用のロジック（composables）もこの中に閉じ込めます。
@@ -52,6 +68,34 @@ features/
         └── useCart.ts         # カートに関するロジック
 
 ```
+
+#### features 内部をサブディレクトリで隠蔽するパターン
+
+1つの機能が複数の画面パターン（一覧・詳細・編集など）を持つ場合、それぞれをサブディレクトリに分割し、外部に公開する入口を `index.vue` 1つに絞ります。これにより、サブディレクトリ内部の実装（個別のコンポーネントや composable）を外部から直接 import されることを防ぎ、機能の内部構造を自由にリファクタリングできるようにします。
+
+```
+features/
+└── item/
+    ├── Detail/
+    │   ├── index.vue              # 外部への公開窓口はこれだけ
+    │   ├── MemberDisplay.vue      # Detail 配下でのみ使う内部部品
+    │   ├── StatusDisplay.vue
+    │   ├── useGetItemDetail.ts    # Detail 専用の composable
+    │   └── Schedule/              # さらに深い階層も同様に index.vue で隠蔽
+    │       └── index.vue
+    ├── Edit/
+    │   ├── index.vue
+    │   ├── InputBasicInfo.vue
+    │   └── useUpdateItem.ts
+    └── List/
+        ├── index.vue
+        ├── MyItemList.vue
+        └── useItemList.ts
+```
+
+- `pages/` からは `features/item/Detail/index.vue` のように、必ずサブディレクトリの `index.vue` を経由して import します。
+- `Detail/MemberDisplay.vue` や `Detail/useGetItemDetail.ts` を `pages/` や他の `features` から直接 import することは禁止です（これらは `Detail/index.vue` 経由でのみ使われる想定の内部実装です）。
+- サブディレクトリ内の composable（`useGetItemDetail.ts` など）には対応する `.test.ts` を同階層に置き、ロジック単位でテストします。
 
 ### 3. pages/
 
