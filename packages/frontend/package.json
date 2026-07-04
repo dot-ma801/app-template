@@ -17,7 +17,9 @@
     "lint:eslint": "eslint . --fix --cache",
     "lint:check": "oxlint . && eslint .",
     "format": "prettier --write . --config ../shared/prettier.config.mjs --ignore-path ../shared/.prettierignore",
-    "format:check": "prettier --check . --config ../shared/prettier.config.mjs --ignore-path ../shared/.prettierignore"
+    "format:check": "prettier --check . --config ../shared/prettier.config.mjs --ignore-path ../shared/.prettierignore",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@app-template/shared": "workspace:*",
@@ -29,6 +31,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
+    "@storybook/vue3-vite": "^10.4.1",
     "@tsconfig/node24": "^24.0.4",
     "@types/jsdom": "^28.0.0",
     "@types/node": "^24.11.0",
@@ -47,6 +50,7 @@
     "npm-run-all2": "^8.0.4",
     "oxlint": "~1.50.0",
     "prettier": "3.8.1",
+    "storybook": "^10.4.1",
     "typescript": "~5.9.3",
     "vite": "^7.3.1",
     "vite-plugin-vue-devtools": "^8.0.6",
